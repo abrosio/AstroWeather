@@ -1,2 +1,443 @@
-# AstroWeather-2.6---ASCOM-Driver
-Universal ASCOM ObservingConditions driver for weather stations, meteorological services and STARS4ALL TESS photometers. Designed for astronomical observatories, Voyager and N.I.N.A.
+# AstroWeather ASCOM Driver
+### Universal Weather & Sky Conditions Driver for Astronomical Observatories
+
+**Current version: 2.60.0 | Windows x86 / x64 | Freeware**
+
+## Overview
+AstroWeather ASCOM is a universal weather and sky conditions driver designed for amateur astronomers, astrophotographers, research facilities and astronomical observatories.
+The driver provides a unified interface between weather stations, online meteorological services, cloud sensors, sky quality photometers and astronomical automation software through the ASCOM ObservingConditions interface.
+AstroWeather allows users to retrieve meteorological measurements from different sources without requiring a dedicated ASCOM driver for each weather station. It also integrates the STARS4ALL TESS photometer network to provide additional information about sky quality, cloud conditions and infrared sky temperature.
+The application features a compact configuration interface, customizable measurement units, independent polling intervals and real-time data visualization.
+
+![AstroWeather ASCOM configuration window](images/AstroWeather.png)
+
+## Main Features
+- ASCOM ObservingConditions interface.
+- Support for multiple meteorological services and weather stations.
+- STARS4ALL TESS photometer integration.
+- Real-time weather and sky conditions monitoring.
+- Configurable data acquisition intervals.
+- Independent weather station and TESS polling.
+- Regional measurement unit presets.
+- Fully customizable display units.
+- Local time observation timestamps.
+- Persistent configuration settings.
+- Encrypted API credentials.
+- Automatic installation of Microsoft .NET 8 Runtime when required.
+- Separate 32-bit and 64-bit Windows installers.
+- Automatic software updates through the installer without requiring prior uninstallation.
+
+## Supported Weather Sources
+| Weather source | Connection method |
+|---|---|
+| Meteobridge | HTTP/HTTPS realtime.txt |
+| Weather Underground | Personal Weather Station API |
+| WeatherLink – Davis Instruments | WeatherLink API v2 |
+| Ecowitt | Ecowitt Cloud API v3 |
+| AAG CloudWatcher | Lunatico ASCOM driver |
+| AAG SOLO | Lunatico ASCOM driver |
+| Cumulus MX | Local, network or remote realtime.txt |
+| OpenWeatherMap | One Call API 4.0 |
+| TESS Photometer – STARS4ALL | Grafana / InfluxDB API |
+
+TESS can operate simultaneously with the selected primary weather source.
+
+## Installation
+
+### System Requirements
+- Microsoft Windows.
+- ASCOM Platform 7.
+- Microsoft .NET 8 Runtime.
+- Internet connection for cloud-based weather services and TESS.
+
+The required Microsoft .NET 8 Runtime is automatically installed by the AstroWeather installer if it is not already available.
+
+### Download and Installation
+Download the appropriate installer from the Releases section of this repository.
+
+- `AstroWeather_ASCOM_Setup_2.60.0_x86.exe`
+- `AstroWeather_ASCOM_Setup_2.60.0_x64.exe`
+
+Select the installer according to the architecture of your astronomical software, rather than only the architecture of your operating system.
+The driver is automatically registered with the ASCOM Platform and installed in the appropriate directory:
+
+**32-bit:**
+`C:\Program Files (x86)\Common Files\ASCOM\AstroWeather`
+
+**64-bit:**
+`C:\Program Files\Common Files\ASCOM\AstroWeather`
+
+AstroWeather is installed as an ASCOM driver and does not require a separate Start menu application.
+Existing installations can be updated by running the installer of the same architecture. Personal settings and API credentials are preserved.
+
+## Driver Configuration
+Open your astronomical software and select AstroWeather from the ASCOM ObservingConditions device list.
+Click **Properties** or the corresponding configuration button to open the AstroWeather configuration window.
+The configuration interface is divided into four main sections:
+
+- Data source
+- Source configuration
+- TESS photometer
+- Live Data
+
+Select your weather source, enter the required information and click **Test connection** to verify data acquisition.
+Click **Save all settings** to store the configuration.
+Disconnect and reconnect the ASCOM driver after changing its settings.
+
+## Weather Source Configuration
+
+### 1. Meteobridge
+AstroWeather retrieves meteorological measurements from the realtime.txt file generated and published by Meteobridge.
+
+Required settings:
+
+| Parameter | Description |
+|---|---|
+| Realtime file URL | Complete HTTP or HTTPS address of the published file |
+| Station time zone | Time zone of the weather station |
+| Update interval | Weather data polling interval |
+
+Example:
+
+`https://example.com/meteopub/MBrealtime.txt`
+
+Select **Meteobridge realtime.txt**, enter the URL and click **Test connection**.
+
+AstroWeather supports the standard Cumulus-compatible realtime file structure, including the corresponding date, time and measurement unit fields.
+
+For additional information about Meteobridge templates and data publishing:
+
+- [Meteobridge Templates](https://www.meteobridge.com/wiki/index.php/Templates)
+- [Meteobridge Push Services](https://www.meteobridge.com/wiki/index.php?title=Push_Services)
+
+### 2. Weather Underground
+Weather Underground allows AstroWeather to retrieve measurements from Personal Weather Stations (PWS) registered with the service.
+
+Required settings:
+
+| Parameter | Description |
+|---|---|
+| Station ID | Weather Underground Personal Weather Station identifier |
+| API Key | Personal Weather Underground API key |
+| Update interval | Weather data polling interval |
+
+Enter the Station ID and API Key associated with your Weather Underground account, then click **Test connection**.
+
+The API key is stored using Windows data protection mechanisms.
+
+Website: [Weather Underground](https://www.wunderground.com/)
+
+### 3. WeatherLink – Davis Instruments
+WeatherLink integration allows AstroWeather to retrieve meteorological measurements from compatible Davis weather stations through the WeatherLink API v2.
+
+Select **WeatherLink v2** to open its dedicated configuration window.
+
+Required settings:
+
+| Parameter | Description |
+|---|---|
+| Station ID / UUID | WeatherLink station identifier |
+| API Key | WeatherLink API key |
+| API Secret | WeatherLink API secret |
+| Outdoor LSID | Optional outdoor transmitter identifier |
+
+The Outdoor LSID is required when multiple compatible outdoor transmitters are present and a specific transmitter must be selected.
+
+Click **Test connection** to retrieve available weather measurements, then save the configuration.
+
+The current implementation supports WeatherLink Live ISS and barometer data structures. Other sensor structures may require additional support.
+
+Official documentation: [WeatherLink API v2](https://weatherlink.github.io/v2-api/tutorial)
+
+### 4. Ecowitt
+AstroWeather supports compatible Ecowitt weather stations through the Ecowitt Cloud API v3.
+
+Select **Ecowitt Cloud** to open the dedicated configuration window.
+
+Required settings:
+
+| Parameter | Description |
+|---|---|
+| Device MAC | MAC address of the registered weather station or gateway |
+| API Key | Ecowitt API key |
+| Application Key | Ecowitt application key |
+
+The driver retrieves available outdoor temperature, humidity, dew point, atmospheric pressure, wind and rainfall measurements.
+
+Click **Test connection** to verify the credentials and the availability of meteorological data.
+
+Official documentation: [Ecowitt API v3](https://doc.ecowitt.net/web/#/apiv3en?page_id=17)
+
+Website: [Ecowitt](https://www.ecowitt.net/)
+
+### 5. AAG CloudWatcher
+AstroWeather supports the AAG CloudWatcher developed by Lunatico Astronomía through its installed ASCOM ObservingConditions driver.
+
+Before configuring AstroWeather, install and configure the original Lunatico driver.
+
+Select **AAG CloudWatcher** and enter the registered ASCOM ProgID of the Lunatico ObservingConditions driver.
+
+Click **Test connection** to retrieve the measurements exposed by the device.
+
+Depending on the hardware and sensor configuration, available measurements may include:
+
+- Cloud conditions.
+- Infrared sky temperature.
+- Ambient temperature.
+- Wind conditions.
+- Additional environmental measurements exposed by the original driver.
+
+AstroWeather operates as a read-only interface and does not interfere directly with serial communication or observatory roof control.
+
+Website: [Lunatico Astronomía](https://lunaticoastro.com/)
+
+### 6. AAG SOLO
+AAG SOLO integration uses the same ASCOM-based acquisition method.
+
+Install and configure the compatible Lunatico ObservingConditions driver for your SOLO device before configuring AstroWeather.
+
+Required setting:
+
+| Parameter | Description |
+|---|---|
+| Lunatico ASCOM ProgID | Registered identifier of the configured Lunatico driver |
+
+The original Lunatico software manages communication with the device. AstroWeather retrieves the available measurements through the ASCOM interface.
+
+Direct communication with the SOLO IP address is not currently implemented.
+
+### 7. Cumulus MX
+AstroWeather supports the standard realtime.txt file generated by the Cumulus MX meteorological software.
+
+The file can be accessed from a local directory, a shared network directory or a remote web server.
+
+Required settings:
+
+| Parameter | Description |
+|---|---|
+| File path or HTTP(S) URL | Location of the realtime.txt file |
+| Station time zone | Time zone used by the weather station |
+
+Examples:
+
+`C:\CumulusMX\web\realtime.txt`
+
+`\\WeatherServer\Meteo\realtime.txt`
+
+`https://example.com/weather/realtime.txt`
+
+Click **Test connection** to verify that the file can be accessed and interpreted correctly.
+
+Documentation: [Cumulus Wiki](https://cumuluswiki.org/)
+
+### 8. OpenWeatherMap
+AstroWeather supports OpenWeatherMap through the One Call API 4.0.
+
+This integration allows users to retrieve meteorological conditions for a geographical location without necessarily owning a personal weather station.
+
+Required settings:
+
+| Parameter | Description |
+|---|---|
+| Latitude | Geographical latitude in decimal degrees |
+| Longitude | Geographical longitude in decimal degrees |
+| API Key | OpenWeatherMap API key |
+
+An active subscription compatible with One Call API 4.0 is required.
+
+A polling interval of at least 120 seconds is recommended to reduce API usage. Multiple connected applications and the configuration preview may generate additional requests.
+
+OpenWeatherMap provides location-based meteorological data and should not be considered a substitute for dedicated local observatory safety sensors.
+
+Official documentation: [OpenWeatherMap One Call API 4.0](https://openweathermap.org/api/one-call-4?collection=one_call_api)
+
+## TESS Photometer – STARS4ALL
+AstroWeather integrates the TESS photometer network developed within the STARS4ALL project.
+
+TESS photometers measure night sky brightness and provide infrared temperature measurements that can be used to estimate cloud conditions.
+
+The integration operates independently of the selected weather station, allowing meteorological and astronomical sky measurements to be combined within a single ASCOM driver.
+
+### Configuration
+1. Enable **TESS photometer**.
+2. Enter the identification number of your photometer.
+3. Select the desired update interval.
+4. Click **Test TESS**.
+5. Verify the measurements in the Live Data table.
+6. Click **Save all settings**.
+
+The photometer identifier can be entered using either its complete name or its numeric identifier.
+
+Example:
+
+`stars635`
+
+or:
+
+`635`
+
+No personal API key is currently required for the public TESS dashboard endpoint.
+
+### Available TESS Measurements
+| Parameter | Unit |
+|---|---|
+| Sky Quality (SQM) | mag/arcsec² |
+| Cloud Cover | % |
+| Sky Temperature | °C |
+
+Sky Quality represents the measured surface brightness of the sky.
+
+Sky Temperature represents the infrared temperature measured by the photometer.
+
+Cloud Cover is an empirical estimate derived from the difference between ambient temperature and infrared sky temperature, following the algorithm used by the STARS4ALL dashboard. It is not a direct measurement of the percentage of the entire sky covered by clouds.
+
+The default TESS polling interval is 60 seconds.
+
+Supported intervals:
+
+15, 30, 60, 90, 120 and 300 seconds.
+
+If the photometer is offline or does not provide a valid measurement, the corresponding values are reported as unavailable. Historical maximum values are not substituted for current measurements.
+
+TESS dashboard: [STARS4ALL Photometer Network](https://tess.dashboards.stars4all.eu/)
+
+Example photometer: [STARS635 – ABObservatory](https://tess.dashboards.stars4all.eu/d/tess_raw/s4a-photometer-network-raw?orgId=1&var-Tess=stars635)
+
+## Measurement Units
+AstroWeather supports several regional measurement unit presets:
+- Europe (Metric)
+- United States
+- United Kingdom
+- Australia
+- Scientific (SI)
+- Custom
+
+The **Customize units** button allows individual measurement units to be selected.
+
+| Parameter | Available display units |
+|---|---|
+| Temperature | °C, °F |
+| Wind speed and gust | km/h, m/s, mph, kt |
+| Atmospheric pressure | hPa, mb, inHg, kPa |
+| Rain rate | mm/h, in/h |
+
+These settings affect the AstroWeather configuration interface only.
+
+Data transmitted to astronomical applications use the measurement units required by the ASCOM ObservingConditions interface. For example, wind speed and gusts are transmitted in metres per second even when AstroWeather displays kilometres per hour.
+
+## Pressure and Wind Gust Modes
+AstroWeather provides two reporting modes.
+
+### Source values
+This mode reports the pressure and wind gust measurements supplied by the selected weather source, applying measurement unit conversions where necessary.
+This mode may report sea-level pressure or gust measurements calculated over a different sampling period from that specified by ASCOM.
+
+### Strict ASCOM
+This mode applies stricter checks to pressure and wind gust measurements according to the available source information.
+Measurements that cannot satisfy the required definitions may be reported as unavailable.
+
+## Data Update Intervals
+The meteorological data acquisition interval can be configured independently of the TESS photometer.
+Available weather station intervals:
+15, 30, 60, 90 and 120 seconds.
+The default weather station update interval is 30 seconds.
+All observation timestamps displayed in AstroWeather are converted to the local time of the Windows system.
+Data acquisition continues while the driver is connected to astronomical software, even when the configuration window is closed.
+
+## ASCOM ObservingConditions Properties
+Depending on the selected weather source and installed sensors, AstroWeather can provide the following properties:
+
+| ASCOM property | Unit |
+|---|---|
+| Temperature | °C |
+| Humidity | % |
+| DewPoint | °C |
+| Pressure | hPa |
+| WindSpeed | m/s |
+| WindGust | m/s |
+| WindDirection | degrees |
+| RainRate | mm/h |
+| CloudCover | % |
+| SkyQuality | mag/arcsec² |
+| SkyTemperature | °C |
+
+Unsupported or unavailable measurements are not replaced with artificial values.
+
+SkyBrightness is not implemented. Seeing (StarFWHM) is only available if supplied by a compatible underlying ASCOM device.
+
+The availability of individual properties depends on the selected source, sensor configuration and freshness of the measurements.
+
+## Compatible Astronomical Software
+AstroWeather is designed to work with astronomical applications supporting the ASCOM ObservingConditions interface.
+The driver has been used during development with Voyager and N.I.N.A.
+
+### Voyager
+AstroWeather provides meteorological and sky conditions measurements directly to the Voyager Observing Conditions panel.
+These measurements can be monitored alongside the other observatory parameters during astronomical imaging sessions.
+
+![AstroWeather ASCOM connected to Voyager](images/Voyager.png)
+
+Configuration:
+1. Open Voyager Setup.
+2. Select Observing Conditions.
+3. Select ASCOM Observing Conditions.
+4. Choose AstroWeather.
+5. Configure the driver and connect.
+Website: [Voyager Astrophotography Automation](https://software.starkeeper.it/)
+
+### N.I.N.A. – Nighttime Imaging 'N' Astronomy
+AstroWeather can be selected as an ASCOM weather device within N.I.N.A.
+The application displays the meteorological measurements and supported astronomical sky conditions provided by the driver.
+
+![AstroWeather ASCOM connected to NINA](images/NINA.png)
+
+Configuration:
+1. Open the Equipment section.
+2. Select Weather.
+3. Choose AstroWeather (ASCOM).
+4. Open the driver configuration.
+5. Save the settings and connect.
+Website: [N.I.N.A.](https://nighttime-imaging.eu/)
+
+### Other ASCOM Applications
+Other astronomical applications supporting ASCOM ObservingConditions may also be compatible with AstroWeather.
+
+## Important Safety Information
+AstroWeather is a meteorological and astronomical monitoring driver.
+It is not a certified observatory safety system and does not implement the ASCOM SafetyMonitor interface.
+Online weather services, remote photometers and weather station measurements may be delayed, interrupted or unavailable.
+Estimated cloud conditions should not be used as the sole criterion for unattended observatory operations.
+Dedicated rain sensors, safety monitors and independent observatory protection systems are strongly recommended.
+
+## License
+AstroWeather ASCOM is distributed as freeware under the terms of its accompanying Software License Agreement.
+The software is provided free of charge for personal, educational, research and observatory use.
+Third-party services and components remain subject to their respective licenses and terms of use.
+AstroWeather is an independent project and is not officially endorsed by ASCOM or the supported weather service providers.
+
+## Developer
+**Antonino Brosio**
+ABObservatory – MPC Observatory Code L90
+Website: [www.antoninobrosio.it](https://www.antoninobrosio.it)
+
+AstroWeather ASCOM was designed and developed to simplify the integration of meteorological instruments and astronomical sky monitoring systems within modern astronomical observatories.
+
+## Acknowledgements
+
+- ASCOM Initiative
+- Meteobridge
+- Weather Underground
+- Davis Instruments / WeatherLink
+- Ecowitt
+- Lunatico Astronomía
+- Cumulus MX
+- OpenWeatherMap
+- STARS4ALL and the TESS photometer project
+- Voyager
+- N.I.N.A.
+
+---
+
+**AstroWeather ASCOM**
+Designed and developed by Antonino Brosio – ABObservatory.
+Copyright © 2026 Antonino Brosio. All rights reserved.
