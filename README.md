@@ -1,7 +1,7 @@
 # AstroWeather ASCOM Driver
 ### Universal Weather & Sky Conditions Driver for Astronomical Observatories
 
-**Current version: 2.60.0 | Windows x86 / x64 | Freeware**
+**Current version: 2.8 | Windows x86 / x64 |**
 
 ## Overview
 AstroWeather ASCOM is a universal weather and sky conditions driver designed for amateur astronomers, astrophotographers, research facilities and astronomical observatories.
@@ -55,8 +55,8 @@ The required Microsoft .NET 8 Runtime is automatically installed by the AstroWea
 ### Download and Installation
 Download the appropriate installer from the Releases section of this repository.
 
-- `AstroWeather_ASCOM_Setup_2.60.0_x86.exe`
-- `AstroWeather_ASCOM_Setup_2.60.0_x64.exe`
+- `AstroWeather_ASCOM_Setup_2.8_x86.exe`
+- `AstroWeather_ASCOM_Setup_2.8_x64.exe`
 
 Select the installer according to the architecture of your astronomical software, rather than only the architecture of your operating system.
 The driver is automatically registered with the ASCOM Platform and installed in the appropriate directory:
@@ -98,7 +98,6 @@ Required settings:
 | Update interval | Weather data polling interval |
 
 Example:
-
 `https://example.com/meteopub/MBrealtime.txt`
 
 Select **Meteobridge realtime.txt**, enter the URL and click **Test connection**.
@@ -269,11 +268,8 @@ The integration operates independently of the selected weather station, allowing
 The photometer identifier can be entered using either its complete name or its numeric identifier.
 
 Example:
-
 `stars635`
-
 or:
-
 `635`
 
 No personal API key is currently required for the public TESS dashboard endpoint.
@@ -286,17 +282,12 @@ No personal API key is currently required for the public TESS dashboard endpoint
 | Sky Temperature | °C |
 
 Sky Quality represents the measured surface brightness of the sky.
-
 Sky Temperature represents the infrared temperature measured by the photometer.
-
 Cloud Cover is an empirical estimate derived from the difference between ambient temperature and infrared sky temperature, following the algorithm used by the STARS4ALL dashboard. It is not a direct measurement of the percentage of the entire sky covered by clouds.
-
 The default TESS polling interval is 60 seconds.
 
 Supported intervals:
-
 15, 30, 60, 90, 120 and 300 seconds.
-
 If the photometer is offline or does not provide a valid measurement, the corresponding values are reported as unavailable. Historical maximum values are not substituted for current measurements.
 
 TESS dashboard: [STARS4ALL Photometer Network](https://tess.dashboards.stars4all.eu/)
@@ -362,9 +353,7 @@ Depending on the selected weather source and installed sensors, AstroWeather can
 | SkyTemperature | °C |
 
 Unsupported or unavailable measurements are not replaced with artificial values.
-
 SkyBrightness is not implemented. Seeing (StarFWHM) is only available if supplied by a compatible underlying ASCOM device.
-
 The availability of individual properties depends on the selected source, sensor configuration and freshness of the measurements.
 
 ## Compatible Astronomical Software
