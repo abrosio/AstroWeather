@@ -1,0 +1,18 @@
+ASTROWEATHER ASCOM - SOFTWARE LICENSE AGREEMENT
+
+Copyright (c) 2026 Antonino Brosio - ABObservatory
+https://www.antoninobrosio.it
+
+1. Permission
+This software is provided free of charge. You may install and use it for personal, educational, research or observatory purposes. You may redistribute the original, unmodified installer free of charge, with this agreement and all copyright notices intact. No other rights are granted.
+
+2. Third-party components and services
+Third-party components remain subject to their own licenses. Access to meteorological services is subject to their respective terms and may require an account or API key. AstroWeather is an independent project and is not endorsed by ASCOM or the weather service providers.
+
+3. Weather data and safety
+This release has not completed formal ASCOM conformance testing. It is not a certified safety system. Weather data may be unavailable, delayed or incorrect. Do not rely on this software alone to protect equipment, people or property or to control observatory roofs.
+
+4. Disclaimer
+To the extent permitted by applicable law, the software is provided AS IS, without warranties of any kind. The author is not liable for loss or damage arising from use of the software, except where liability cannot lawfully be excluded. Nothing in this agreement limits mandatory statutory rights.
+
+By accepting this agreement, you agree to these terms.
