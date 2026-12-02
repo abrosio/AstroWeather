@@ -1,0 +1,151 @@
+23:11:57.397 ASCOM Universal Device Conformance Checker Version 4.6.0.56430, Build time: lun 26 ottobre 2026 14:12:58
+23:11:57.405 
+23:11:57.406 Operating system is Windows 11 (26H2), Processor is Intel/AMD 64bit, Application is 64bit.
+23:11:57.406 
+23:11:57.407 COM Driver                          INFO     Checking ProgID: ASCOM.AstroWeather.ObservingConditions
+23:11:57.421 COM Driver                          OK       This driver is compatible with the currently running 64-bit Conform Universal application.
+23:11:57.423 
+23:11:57.427 CreateDevice                        INFO     Creating NATIVE COM device: ASCOM.AstroWeather.ObservingConditions
+23:11:58.017 CreateDevice                        INFO     Successfully created driver
+23:11:59.068 CreateDevice                        OK       Found a valid interface version: 1
+23:11:59.068 CreateDevice                        OK       Driver instance created successfully
+23:11:59.068 
+23:11:59.069 Connect to device
+23:11:59.775 Connected                           OK       Connected to device successfully using Connected = True
+23:11:59.775 
+23:11:59.781 Common Driver Methods
+23:11:59.782 InterfaceVersion                    OK       1
+23:11:59.783 Connected                           OK       True
+23:11:59.788 Description                         OK       AstroWeather weather station ObservingConditions driver
+23:11:59.791 DriverInfo                          OK       AstroWeather 2.9
+23:11:59.793 DriverVersion                       OK       2.9
+23:11:59.795 Name                                OK       AstroWeather
+23:11:59.795 
+23:11:59.802 SupportedActions                    OK       Driver returned an empty action list
+23:11:59.802 Action                              INFO     Conform cannot test the Action method
+23:11:59.802 
+23:11:59.803 DeviceState                         INFO     DeviceState tests omitted - DeviceState is not a member of this interface version.
+23:11:59.803 
+23:11:59.803 Properties
+23:11:59.812 AveragePeriod                       OK       0
+23:11:59.819 AveragePeriod Write                 OK       Invalid Value exception generated as expected on set average period < -1.0
+23:11:59.820 AveragePeriod Write                 OK       Successfully set average period to 0.0
+23:11:59.821 AveragePeriod Write                 OK       Invalid value exception thrown when average period is set to 5.0, which is permitted by the specification
+23:11:59.821 AveragePeriod Write                 OK       Successfully restored original average period: 0
+23:11:59.825 CloudCover                          OK       0
+23:11:59.827 DewPoint                            OK       2,7
+23:11:59.829 Humidity                            OK       77
+23:11:59.829 DewPoint & Humidity                 OK       Dew point and humidity are both implemented per the interface specification
+23:11:59.831 Pressure                            OK       1028,5
+23:11:59.834 RainRate                            OK       0
+23:11:59.838 SkyBrightness                       OK       Optional member returned a PropertyNotImplementedException (COM Error: 0x80040400) error.
+23:11:59.847 SkyQuality                          OK       17,96
+23:11:59.849 StarFWHM                            OK       Optional member returned a PropertyNotImplementedException (COM Error: 0x80040400) error.
+23:11:59.852 SkyTemperature                      OK       -27,49
+23:11:59.854 Temperature                         OK       6,4
+23:11:59.858 WindDirection                       OK       112
+23:11:59.860 WindGust                            OK       2,2
+23:11:59.862 WindSpeed                           OK       1,3
+23:11:59.862 
+23:11:59.863 Methods
+23:11:59.870 TimeSinceLastUpdateLatest           OK       2,86992
+23:11:59.873 TimeSinceLastUpdateCloudCover       OK       14,6977533
+23:11:59.874 TimeSinceLastUpdateDewPoint         OK       2,8743043
+23:11:59.874 TimeSinceLastUpdateHumidity         OK       2,8746976
+23:11:59.875 DewPoint & Humidity                 OK       Dew point and humidity are both implemented per the interface specification
+23:11:59.875 TimeSinceLastUpdatePressure         OK       2,8752318
+23:11:59.875 TimeSinceLastUpdateRainRate         OK       2,8754663
+23:11:59.876 SkyBrightness                       OK       Optional member returned a MethodNotImplementedException (COM Error: 0x80040400) error.
+23:11:59.877 TimeSinceLastUpdateSkyQuality       OK       14,7014596
+23:11:59.878 StarFWHM                            OK       Optional member returned a MethodNotImplementedException (COM Error: 0x80040400) error.
+23:11:59.878 TimeSinceLastUpdateSkyTemperature   OK       14,7024878
+23:11:59.878 TimeSinceLastUpdateTemperature      OK       2,878785
+23:11:59.879 TimeSinceLastUpdateWindDirection    OK       2,8791463
+23:11:59.879 TimeSinceLastUpdateWindGust         OK       2,8796656
+23:11:59.880 TimeSinceLastUpdateWindSpeed        OK       2,8800083
+23:12:00.205 Refresh                             OK       Refreshed OK
+23:12:00.224 SensorDescriptionCloudCover         OK       STARS4ALL TESS CloudCover (empirical infrared estimate, not measured whole-sky fraction)
+23:12:00.228 SensorDescriptionDewPoint           OK       Configured weather station - DewPoint
+23:12:00.230 SensorDescriptionHumidity           OK       Configured weather station - Humidity
+23:12:00.230 DewPoint & Humidity                 OK       Dew point and humidity are both implemented per the interface specification
+23:12:00.231 SensorDescriptionPressure           OK       Configured weather station - Pressure (source value; ASCOM pressure altitude or gust window not guaranteed)
+23:12:00.231 SensorDescriptionRainRate           OK       Configured weather station - RainRate
+23:12:00.232 SensorDescriptionSkyBrightness      OK       Optional member returned a MethodNotImplementedException (COM Error: 0x80040400) error.
+23:12:00.233 SensorDescriptionSkyQuality         OK       STARS4ALL TESS SkyQuality
+23:12:00.234 SensorDescriptionStarFwhm           OK       Optional member returned a MethodNotImplementedException (COM Error: 0x80040400) error.
+23:12:00.239 SensorDescriptionSkyTemperature     OK       STARS4ALL TESS SkyTemperature
+23:12:00.244 SensorDescriptionTemperature        OK       Configured weather station - Temperature
+23:12:00.246 SensorDescriptionWindDirection      OK       Configured weather station - WindDirection
+23:12:00.247 SensorDescriptionWindGust           OK       Configured weather station - WindGust (source value; ASCOM pressure altitude or gust window not guaranteed)
+23:12:00.251 SensorDescriptionWindSpeed          OK       Configured weather station - WindSpeed
+23:12:00.252 Consistency - CloudCover            OK       Sensor value, description and time since last update are all implemented as required by the specification
+23:12:00.254 Consistency - DewPoint              OK       Sensor value, description and time since last update are all implemented as required by the specification
+23:12:00.255 Consistency - Humidity              OK       Sensor value, description and time since last update are all implemented as required by the specification
+23:12:00.255 Consistency - Pressure              OK       Sensor value, description and time since last update are all implemented as required by the specification
+23:12:00.255 Consistency - RainRate              OK       Sensor value, description and time since last update are all implemented as required by the specification
+23:12:00.256 Consistency - SkyBrightness         OK       Sensor value, description and time since last update are all not implemented as required by the specification
+23:12:00.256 Consistency - SkyQuality            OK       Sensor value, description and time since last update are all implemented as required by the specification
+23:12:00.257 Consistency - SkyTemperature        OK       Sensor value, description and time since last update are all implemented as required by the specification
+23:12:00.257 Consistency - StarFWHM              OK       Sensor value, description and time since last update are all not implemented as required by the specification
+23:12:00.262 Consistency - Temperature           OK       Sensor value, description and time since last update are all implemented as required by the specification
+23:12:00.266 Consistency - WindDirection         OK       Sensor value, description and time since last update are all implemented as required by the specification
+23:12:00.267 Consistency - WindGust              OK       Sensor value, description and time since last update are all implemented as required by the specification
+23:12:00.270 Consistency - WindSpeed             OK       Sensor value, description and time since last update are all implemented as required by the specification
+23:12:00.275 
+23:12:00.279 Disconnect from device
+23:12:00.286 Connected                           OK       False
+23:12:00.288 
+23:12:00.293 Conformance test has finished
+23:12:00.293 
+23:12:00.295 Congratulations, no errors, warnings or issues found: your driver passes ASCOM validation!!
+23:12:00.300  
+23:12:00.305 Timing Summary                               See Help for further information.
+23:12:00.307 Timing Summary                               FAST target response time: 0,1 seconds, (configuration and state reporting members).
+23:12:00.309 Timing Summary                               STANDARD target response time: 1,0 second, (property write and asynchronous initiators).
+23:12:00.311 Timing Summary                               EXTENDED target response time: 600,0 seconds, (synchronous methods, ImageArray and ImageArrayVariant).
+23:12:00.312 Timing Summary                               Conform is configured to report both good and bad timing outcomes.
+23:12:00.313 
+23:12:00.313 InterfaceVersion                             At 23:11:59.782 InterfaceVersion                  0,000 seconds. ✓ (FAST)
+23:12:00.314 Connected                                    At 23:11:59.783 Connected                         0,001 seconds. ✓ (FAST)
+23:12:00.317 Description                                  At 23:11:59.788 Description                       0,003 seconds. ✓ (FAST)
+23:12:00.317 DriverInfo                                   At 23:11:59.791 DriverInfo                        0,002 seconds. ✓ (FAST)
+23:12:00.318 DriverVersion                                At 23:11:59.793 DriverVersion                     0,002 seconds. ✓ (FAST)
+23:12:00.318 Name                                         At 23:11:59.795 Name                              0,002 seconds. ✓ (FAST)
+23:12:00.319 SupportedActions                             At 23:11:59.802 SupportedActions                  0,006 seconds. ✓ (FAST)
+23:12:00.319 AveragePeriod                                At 23:11:59.811 AveragePeriod                     0,007 seconds. ✓ (FAST)
+23:12:00.329 CloudCover                                   At 23:11:59.824 CloudCover                        0,003 seconds. ✓ (FAST)
+23:12:00.329 DewPoint                                     At 23:11:59.827 DewPoint                          0,002 seconds. ✓ (FAST)
+23:12:00.330 Humidity                                     At 23:11:59.829 Humidity                          0,002 seconds. ✓ (FAST)
+23:12:00.330 Pressure                                     At 23:11:59.831 Pressure                          0,002 seconds. ✓ (FAST)
+23:12:00.331 RainRate                                     At 23:11:59.834 RainRate                          0,002 seconds. ✓ (FAST)
+23:12:00.331 SkyQuality                                   At 23:11:59.847 SkyQuality                        0,002 seconds. ✓ (FAST)
+23:12:00.331 SkyTemperature                               At 23:11:59.852 SkyTemperature                    0,003 seconds. ✓ (FAST)
+23:12:00.332 Temperature                                  At 23:11:59.854 Temperature                       0,002 seconds. ✓ (FAST)
+23:12:00.332 WindDirection                                At 23:11:59.856 WindDirection                     0,002 seconds. ✓ (FAST)
+23:12:00.332 WindGust                                     At 23:11:59.860 WindGust                          0,002 seconds. ✓ (FAST)
+23:12:00.333 WindSpeed                                    At 23:11:59.862 WindSpeed                         0,002 seconds. ✓ (FAST)
+23:12:00.333 TimeSinceLastUpdateLatest                    At 23:11:59.870 TimeSinceLastUpdateLatest         0,006 seconds. ✓ (FAST)
+23:12:00.335 TimeSinceLastUpdateCloudCover                At 23:11:59.873 TimeSinceLastUpdateCloudCover     0,003 seconds. ✓ (FAST)
+23:12:00.342 TimeSinceLastUpdateDewPoint                  At 23:11:59.874 TimeSinceLastUpdateDewPoint       0,000 seconds. ✓ (FAST)
+23:12:00.342 TimeSinceLastUpdateHumidity                  At 23:11:59.874 TimeSinceLastUpdateHumidity       0,000 seconds. ✓ (FAST)
+23:12:00.343 TimeSinceLastUpdatePressure                  At 23:11:59.875 TimeSinceLastUpdatePressure       0,000 seconds. ✓ (FAST)
+23:12:00.343 TimeSinceLastUpdateRainRate                  At 23:11:59.875 TimeSinceLastUpdateRainRate       0,000 seconds. ✓ (FAST)
+23:12:00.343 TimeSinceLastUpdateSkyQuality                At 23:11:59.877 TimeSinceLastUpdateSkyQuality     0,000 seconds. ✓ (FAST)
+23:12:00.344 TimeSinceLastUpdateSkyTemperature            At 23:11:59.878 TimeSinceLastUpdateSkyTemperature 0,000 seconds. ✓ (FAST)
+23:12:00.344 TimeSinceLastUpdateTemperature               At 23:11:59.878 TimeSinceLastUpdateTemperature    0,000 seconds. ✓ (FAST)
+23:12:00.344 TimeSinceLastUpdateWindDirection             At 23:11:59.879 TimeSinceLastUpdateWindDirection  0,000 seconds. ✓ (FAST)
+23:12:00.345 TimeSinceLastUpdateWindGust                  At 23:11:59.879 TimeSinceLastUpdateWindGust       0,000 seconds. ✓ (FAST)
+23:12:00.345 TimeSinceLastUpdateWindSpeed                 At 23:11:59.880 TimeSinceLastUpdateWindSpeed      0,000 seconds. ✓ (FAST)
+23:12:00.345 SensorDescriptionCloudCover                  At 23:12:00.211 SensorDescriptionCloudCover       0,005 seconds. ✓ (FAST)
+23:12:00.345 SensorDescriptionDewPoint                    At 23:12:00.225 SensorDescriptionDewPoint         0,001 seconds. ✓ (FAST)
+23:12:00.346 SensorDescriptionHumidity                    At 23:12:00.229 SensorDescriptionHumidity         0,001 seconds. ✓ (FAST)
+23:12:00.346 SensorDescriptionPressure                    At 23:12:00.230 SensorDescriptionPressure         0,000 seconds. ✓ (FAST)
+23:12:00.346 SensorDescriptionRainRate                    At 23:12:00.231 SensorDescriptionRainRate         0,000 seconds. ✓ (FAST)
+23:12:00.346 SensorDescriptionSkyQuality                  At 23:12:00.233 SensorDescriptionSkyQuality       0,000 seconds. ✓ (FAST)
+23:12:00.347 SensorDescriptionSkyTemperature              At 23:12:00.235 SensorDescriptionSkyTemperature   0,000 seconds. ✓ (FAST)
+23:12:00.347 SensorDescriptionTemperature                 At 23:12:00.240 SensorDescriptionTemperature      0,001 seconds. ✓ (FAST)
+23:12:00.347 SensorDescriptionWindDirection               At 23:12:00.245 SensorDescriptionWindDirection    0,000 seconds. ✓ (FAST)
+23:12:00.347 SensorDescriptionWindGust                    At 23:12:00.246 SensorDescriptionWindGust         0,000 seconds. ✓ (FAST)
+23:12:00.347 SensorDescriptionWindSpeed                   At 23:12:00.247 SensorDescriptionWindSpeed        0,000 seconds. ✓ (FAST)
+23:12:00.347 
+23:12:00.348 Congratulations, all members returned within their target response times!!
